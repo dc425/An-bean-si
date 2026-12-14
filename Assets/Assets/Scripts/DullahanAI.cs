@@ -19,6 +19,18 @@ public class DullahanAI : MonoBehaviour
     public Transform player;
     public LayerMask obstacleMask;          // walls, terrain etc. NOT the player or Dullahan
 
+    [Header("Audio")]
+    public AudioSource stingerSource;
+    public AudioClip chaseStinger;
+    public float stingerCooldown = 15f;
+
+    [Header("Heartbeat")]
+    public AudioSource heartbeatSource;     // 2D, looping, heartbeat clip
+    [Range(0f, 1f)] public float heartbeatVolume = 0.5f;
+    public float followPitch = 1f;
+    public float chasePitch = 1.35f;        // faster beat during a chase
+    public float fadeSpeed = 0.5f;          // volume change per second
+
     [Header("Senses")]
     public float sightRange = 15f;
     [Range(0f, 360f)] public float viewAngle = 120f;
@@ -52,11 +64,18 @@ public class DullahanAI : MonoBehaviour
     private float suspicion;
     private float searchTimer;
     private float nextAttackTime;
+    private float nextStingerTime;
 
     void Start()
     {
         agent = GetComponent<NavMeshAgent>();
         homePosition = transform.position;
+
+        if (heartbeatSource != null)
+        {
+            heartbeatSource.loop = true;
+            heartbeatSource.volume = 0f;
+        }
         ChangeState(State.Idle);
     }
 
@@ -90,12 +109,15 @@ public class DullahanAI : MonoBehaviour
             case State.Attacking:      UpdateAttacking(distance); break;
             case State.LosingInterest: UpdateLosingInterest(sensed); break;
         }
+
+        UpdateHeartbeat();
     }
 
     // ---------- Changing state ----------
 
     void ChangeState(State newState)
     {
+        State previousState = CurrentState;
         CurrentState = newState;
         stateTimer = 0f;
 
@@ -124,6 +146,8 @@ public class DullahanAI : MonoBehaviour
                 break;
 
             case State.Chasing:
+                if (previousState != State.Attacking)
+                    PlayStinger();
                 MoveTo(lastKnownPosition, chaseSpeed);
                 break;
 
@@ -230,6 +254,40 @@ public class DullahanAI : MonoBehaviour
     }
 
     // ---------- Helpers ----------
+
+    void UpdateHeartbeat()
+    {
+        if (heartbeatSource == null)
+            return;
+
+        bool chasing = CurrentState == State.Chasing || CurrentState == State.Attacking;
+        bool beating = chasing || CurrentState == State.Following;
+
+        float targetVolume = beating ? heartbeatVolume : 0f;
+        heartbeatSource.volume = Mathf.MoveTowards(
+            heartbeatSource.volume, targetVolume, fadeSpeed * Time.deltaTime);
+
+        if (beating)
+        {
+            heartbeatSource.pitch = chasing ? chasePitch : followPitch;
+
+            if (!heartbeatSource.isPlaying)
+                heartbeatSource.Play();
+        }
+        else if (heartbeatSource.volume <= 0f)
+        {
+            heartbeatSource.Stop();
+        }
+    }
+
+    void PlayStinger()
+    {
+        if (stingerSource == null || chaseStinger == null || Time.time < nextStingerTime)
+            return;
+
+        stingerSource.PlayOneShot(chaseStinger);
+        nextStingerTime = Time.time + stingerCooldown;
+    }
 
     bool CanSensePlayer(float distance)
     {
