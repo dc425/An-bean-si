@@ -15,10 +15,18 @@ public class ChurchBell : MonoBehaviour
 
     private bool playerNearby;
     private float nextRingTime;
+
+    public bool hasRope;
+    public GameObject hangingRope;
+
+    void Start()
+    {
+        hangingRope.SetActive(false);
+    }
     
     void Update()
     {
-        if (playerNearby && Time.time >= nextRingTime &&
+        if (playerNearby && hasRope && Time.time >= nextRingTime &&
             Keyboard.current.eKey.wasPressedThisFrame)
         {
             nextRingTime = Time.time + cooldown;
@@ -34,7 +42,8 @@ public class ChurchBell : MonoBehaviour
         if (!other.CompareTag("Player")) return;
 
         playerNearby = true;
-        interactionText.text = "Press E to ring the bell";
+        interactionText.text = hasRope ? "Press E to ring the bell" : "The bell has no rope";
+        if (hasRope) hangingRope.SetActive(true);
         interactionText.gameObject.SetActive(Time.time >= nextRingTime);
     }
 
