@@ -235,7 +235,7 @@ public class DullahanAI : MonoBehaviour
         if (Time.time >= nextAttackTime)
         {
             nextAttackTime = Time.time + attackCooldown;
-            Debug.Log("Dullahan attacks!");   // damage / game over goes here
+            EndScreen.Instance.Show("The Dullahan has taken you");
         }
     }
 
