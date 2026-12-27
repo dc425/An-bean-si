@@ -256,10 +256,19 @@ public class DullahanAI : MonoBehaviour
             if (searchTimer >= searchTime)
                 ChangeState(State.Wandering);
         }
-        else if (stateTimer >= searchTime * 3f)
+        else if (stateTimer >= 40f)
         {
-            ChangeState(State.Wandering);     // safety net if it can't get there
+            ChangeState(State.Wandering);     
         }
+    }
+
+    public void Investigate(Vector3 position)
+    {
+        if (CurrentState == State.Chasing || CurrentState == State.Attacking)
+            return;   
+
+        lastKnownPosition = position;
+        ChangeState(State.LosingInterest);
     }
 
     // ---------- Helpers ----------
