@@ -9,6 +9,10 @@ public class DangerManager : MonoBehaviour
     public float dangerIncreaseSpeed = 20f;
     public float dangerDecreaseSpeed = 30f;
 
+    public float minGap = 2f;     
+    public float maxGap = 10f;    
+    private float silenceTimer;
+
     private bool playerInside = false;
 
     void Update()
@@ -30,13 +34,23 @@ public class DangerManager : MonoBehaviour
         cryingAudio.volume = dangerLevel / 100f;
 
         // Start and stop crying
-        if (dangerLevel > 0 && !cryingAudio.isPlaying)
-        {
-            cryingAudio.Play();
-        }
-        else if (dangerLevel <= 0 && cryingAudio.isPlaying)
+        if (dangerLevel <= 0f)
         {
             cryingAudio.Stop();
+            silenceTimer = 0f;
+        }
+        else if (!cryingAudio.isPlaying)
+        {
+            silenceTimer -= Time.deltaTime;
+
+            if (silenceTimer <= 0f)
+            {
+                cryingAudio.pitch = Random.Range(0.92f, 1.05f);
+                cryingAudio.Play();
+
+                float gap = Mathf.Lerp(maxGap, minGap, dangerLevel / 100f);
+                silenceTimer = gap * Random.Range(0.8f, 1.2f);
+            }
         }
     }
 
