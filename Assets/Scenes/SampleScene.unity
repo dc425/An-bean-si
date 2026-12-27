@@ -9685,7 +9685,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerGold
   gold: 0
-  goldText: {fileID: 0}
+  goldText: {fileID: 456281144}
 --- !u!4 &1042953868 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 937451010987979973, guid: 035bf1ba97d19214580cfe6f5a29fdc3, type: 3}
