@@ -17,7 +17,7 @@ public class DullahanAI : MonoBehaviour
 
     [Header("References")]
     public Transform player;
-    public LayerMask obstacleMask;          // walls, terrain etc. NOT the player or Dullahan
+    public LayerMask obstacleMask;       
 
     [Header("Audio")]
     public AudioSource stingerSource;
@@ -25,16 +25,16 @@ public class DullahanAI : MonoBehaviour
     public float stingerCooldown = 15f;
 
     [Header("Heartbeat")]
-    public AudioSource heartbeatSource;     // 2D, looping, heartbeat clip
+    public AudioSource heartbeatSource;     
     [Range(0f, 1f)] public float heartbeatVolume = 0.5f;
     public float followPitch = 1f;
-    public float chasePitch = 1.35f;        // faster beat during a chase
-    public float fadeSpeed = 0.5f;          // volume change per second
+    public float chasePitch = 1.35f;        
+    public float fadeSpeed = 0.5f;          
 
     [Header("Senses")]
     public float sightRange = 15f;
     [Range(0f, 360f)] public float viewAngle = 120f;
-    public float hearingRange = 5f;         // noticed even from behind
+    public float hearingRange = 5f;         
     public float eyeHeight = 1.6f;
 
     [Header("Ranges")]
@@ -49,7 +49,7 @@ public class DullahanAI : MonoBehaviour
 
     [Header("Timings (seconds)")]
     public float idleTime = 3f;
-    public float noticeTime = 1.5f;         // how long to be sensed before following
+    public float noticeTime = 1.5f;        
     public float loseSightTime = 3f;
     public float searchTime = 4f;
     public float attackCooldown = 1.5f;
@@ -66,10 +66,16 @@ public class DullahanAI : MonoBehaviour
     private float nextAttackTime;
     private float nextStingerTime;
 
+    private Animator animator;
+
     void Start()
     {
         agent = GetComponent<NavMeshAgent>();
         homePosition = transform.position;
+
+        animator = GetComponentInChildren<Animator>();
+        if (animator != null)
+            animator.applyRootMotion = false;
 
         if (heartbeatSource != null)
         {
@@ -111,9 +117,12 @@ public class DullahanAI : MonoBehaviour
         }
 
         UpdateHeartbeat();
+
+        if (animator != null)
+            animator.SetFloat("Speed", agent.velocity.magnitude, 0.1f, Time.deltaTime);
     }
 
-    // ---------- Changing state ----------
+    //Changing state 
 
     void ChangeState(State newState)
     {
