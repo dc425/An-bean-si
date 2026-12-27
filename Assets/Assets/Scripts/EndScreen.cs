@@ -19,6 +19,8 @@ public class EndScreen : MonoBehaviour
         Time.timeScale = 1f;
         AudioListener.pause = false;
         panel.SetActive(false);
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
     }
 
     void Update()
