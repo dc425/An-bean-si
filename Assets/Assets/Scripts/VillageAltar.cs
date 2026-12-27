@@ -69,7 +69,8 @@ public class VillageAltar : MonoBehaviour
         {
             depositedGold = requiredGold;
             completed = true;
-            Debug.Log("Final structure unlocked!");
+            UpdateProgress();
+            EndScreen.Instance.Show("The altar is complete");
             
             if (interactionText != null)
                 interactionText.text = "Construction complete!";
