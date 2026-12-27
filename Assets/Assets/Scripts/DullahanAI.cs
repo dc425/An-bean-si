@@ -243,7 +243,8 @@ public class DullahanAI : MonoBehaviour
     {
         if (sensed)
         {
-            ChangeState(State.Chasing);
+            float distance = Vector3.Distance(transform.position, player.position);
+            ChangeState(distance <= chaseRange ? State.Chasing : State.Following);
             return;
         }
 
