@@ -86,7 +86,7 @@ public class VillageAltar : MonoBehaviour
     {
         if (progressText != null)
         {
-            progressText.text = "Altar: " + depositedGold + " / " + requiredGold;
+            progressText.text = "Altar: " + depositedGold + "/" + requiredGold;
         }
     }
 }
