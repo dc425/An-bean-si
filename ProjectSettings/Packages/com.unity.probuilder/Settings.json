@@ -129,12 +129,12 @@
             {
                 "type": "UnityEngine.Vector3, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
                 "key": "ShapeBuilder.LastSize.Cube",
-                "value": "{\"m_Value\":{\"x\":1.66357421875,\"y\":0.36446598172187807,\"z\":-1.0476531982421876}}"
+                "value": "{\"m_Value\":{\"x\":-0.07823944091796875,\"y\":0.3246021568775177,\"z\":-0.070770263671875}}"
             },
             {
                 "type": "UnityEngine.Vector3, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
                 "key": "ShapeBuilder.LastSize.Sphere",
-                "value": "{\"m_Value\":{\"x\":0.30095672607421877,\"y\":0.20092256367206574,\"z\":0.14757537841796876}}"
+                "value": "{\"m_Value\":{\"x\":-0.14866876602172852,\"y\":0.0860290601849556,\"z\":-0.1107940673828125}}"
             },
             {
                 "type": "UnityEngine.Vector3, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
@@ -144,7 +144,7 @@
             {
                 "type": "UnityEngine.Vector3, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
                 "key": "ShapeBuilder.LastSize.Cylinder",
-                "value": "{\"m_Value\":{\"x\":0.42110443115234377,\"y\":0.8267529010772705,\"z\":-0.3719635009765625}}"
+                "value": "{\"m_Value\":{\"x\":-0.0211334228515625,\"y\":0.06763505935668946,\"z\":-0.0267791748046875}}"
             },
             {
                 "type": "UnityEngine.Vector3, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
