@@ -482,3 +482,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 56358e1af6dc3564984f0d6855a8f7cd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GoldPickup
+  pickupSound: {fileID: 8300000, guid: b7667ee358900044fb3d0969227a491a, type: 3}
+  volume: 0.8
